@@ -19,5 +19,5 @@ namespace SnakeGame
         Freeze,
         /// <summary>Призрак — проход сквозь хвост.</summary>
         Ghost
-    }
+    } 
 }  
