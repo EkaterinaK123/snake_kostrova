@@ -29,7 +29,7 @@ namespace snakeK
             {
                 InitializeComponent();
 
-                // Включаем двойную буферизацию для устранения мерцания
+                // Включаем двойную буферизацию для устранения мерцания 
                 typeof(Panel).InvokeMember("DoubleBuffered",
                     System.Reflection.BindingFlags.SetProperty | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic,
                     null, gamePanel, new object[] { true });
