@@ -25,8 +25,8 @@ namespace snake_game
     /// <summary>Объект на игровом поле: еда или бонус.</summary>
     public class Food
     {
-        /// <summary>Клетка поля, где находится объект.</summary>
-        public Point Pos { get; set; }
+        /// <summary>Клетка поля, где находится объект.</summary> 
+        public Point Pos { get; set; } 
 
         /// <summary>Тип объекта.</summary>
         public FoodType Type { get; set; }
