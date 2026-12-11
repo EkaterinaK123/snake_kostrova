@@ -20,4 +20,4 @@ namespace SnakeGame
         /// <summary>Призрак — проход сквозь хвост.</summary>
         Ghost
     }
-}
+}  
