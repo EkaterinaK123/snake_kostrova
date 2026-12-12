@@ -13,13 +13,15 @@ namespace snakeK
     {
         private int portalPulse = 0;
 
-        // ==================== ЗВУКОВЫЕ ПЛЕЕРЫ ====================
+        ///<summary>ЗВУКОВЫЕ ПЛЕЕРЫ </summary>
         private SoundPlayer sndEat;
         private SoundPlayer sndBonus;
         private SoundPlayer sndPortal;
         private SoundPlayer sndCrash;
 
-        // Для музыки используем MediaPlayer (он умеет менять громкость)
+        /// <summary>
+        /// Для музыки используем MediaPlayer (он умеет менять громкость)
+        /// </summary>
         private System.Windows.Media.MediaPlayer sndMusic;
         private double currentVolume = 0.5;
 
@@ -29,7 +31,7 @@ namespace snakeK
             {
                 InitializeComponent();
 
-                // Включаем двойную буферизацию для устранения мерцания
+                ///<summary> Включаем двойную буферизацию для устранения мерцания </summary>
                 typeof(Panel).InvokeMember("DoubleBuffered",
                     System.Reflection.BindingFlags.SetProperty | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic,
                     null, gamePanel, new object[] { true });
@@ -48,8 +50,8 @@ namespace snakeK
         {
             try
             {
-                // Ищем папку Sound (как у вас на скриншоте)
-                string path = AppDomain.CurrentDomain.BaseDirectory + "Sound\\";
+                ///<summary> Ищем папку Sound (как у вас на скриншоте) </summary>
+                string path = AppDomain.CurrentDomain.BaseDirectory + "Sound\\"; 
 
                 if (File.Exists(path + "eat.wav")) sndEat = new SoundPlayer(path + "eat.wav");
                 if (File.Exists(path + "ding.wav")) sndBonus = new SoundPlayer(path + "ding.wav");
@@ -109,7 +111,11 @@ namespace snakeK
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
-        // ===================== ОБРАБОТЧИКИ UI =====================
+        /// <summary>
+        /// ОБРАБОТЧИКИ UI 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
 
         private void CmbDifficulty_Changed(object sender, EventArgs e)
         {
@@ -179,13 +185,16 @@ namespace snakeK
             catch { }
         }
 
-        // ===================== УРОВНИ =====================
+        /// <summary>
+        /// УРОВНИ 
+        /// </summary>
+        /// <param name="idx"></param>
 
         private void LoadLevel(int idx)
         {
             try
             {
-                // ЗАЩИТА ОТ ДЕЛЕНИЯ НА НОЛЬ
+                ///<summary> ЗАЩИТА ОТ ДЕЛЕНИЯ НА НОЛЬ </summary>
                 if (gridW <= 0 || gridH <= 0)
                 {
                     if (cmbDifficulty.SelectedIndex == 0) { gridW = 20; gridH = 15; }
@@ -236,7 +245,7 @@ namespace snakeK
                     portals.Add(new Point(gridW - 3, gridH - 3));
                 }
 
-                // Безопасное деление
+                ///<summary> Безопасное деление </summary>
                 int safeW = Math.Max(1, gridW);
                 int safeH = Math.Max(1, gridH);
                 cell = Math.Max(1, Math.Min(650 / safeW, 650 / safeH));
@@ -275,7 +284,11 @@ namespace snakeK
             catch (Exception ex) { MessageBox.Show("Загрузка уровня: " + ex.Message); }
         }
 
-        // ===================== ИГРОВОЙ ЦИКЛ =====================
+        /// <summary>
+        /// ИГРОВОЙ ЦИКЛ 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
 
         private void GameTimer_Tick(object sender, EventArgs e)
         {
@@ -461,7 +474,11 @@ namespace snakeK
             catch { }
         }
 
-        // ===================== РИСОВАНИЕ =====================
+        /// <summary>
+        /// РИСОВАНИЕ 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
 
         private void GamePanel_Paint(object sender, PaintEventArgs e)
         {
@@ -469,14 +486,14 @@ namespace snakeK
             {
                 Graphics g = e.Graphics;
 
-                // 1. Сетка
+                ///<summary> 1. Сетка </summary>
                 using (var pen = new Pen(Color.FromArgb(30, 30, 30)))
                 {
                     for (int x = 0; x <= gridW; x++) g.DrawLine(pen, x * cell, 0, x * cell, gridH * cell);
                     for (int y = 0; y <= gridH; y++) g.DrawLine(pen, 0, y * cell, gridW * cell, y * cell);
                 }
 
-                // 2. Стены
+                ///<summary>2. Стены </summary>
                 foreach (var w in walls)
                 {
                     var rect = new Rectangle(w.X * cell, w.Y * cell, cell, cell);
@@ -484,7 +501,7 @@ namespace snakeK
                     using (var pen = new Pen(Color.Gray, 1)) g.DrawRectangle(pen, rect);
                 }
 
-                // 3. ПОРТАЛЫ
+                ///<summary> 3. ПОРТАЛЫ </summary>
                 foreach (var p in portals)
                 {
                     int offset = (portalPulse % 5);
@@ -496,9 +513,9 @@ namespace snakeK
 
                     using (var pen = new Pen(Color.White, 1))
                         g.DrawEllipse(pen, p.X * cell + 3 + offset, p.Y * cell + 3 + offset, size, size);
-                }   
+                }
 
-                // 4. Еда
+                ///<summary> 4. Еда </summary>
                 foreach (var f in foods)
                 {
                     Color c = f.Type == FoodType.Normal ? Color.Red
@@ -510,7 +527,7 @@ namespace snakeK
                         g.FillEllipse(b, f.Pos.X * cell + 2, f.Pos.Y * cell + 2, cell - 4, cell - 4);
                 }
 
-                // 5. Змейка
+                ///<summary> 5. Змейка </summary>
                 bool ghost = DateTime.Now < ghostUntil;
                 for (int i = 0; i < snake.Count; i++)
                 {

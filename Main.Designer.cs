@@ -6,7 +6,7 @@ namespace snakeK
     {
         private System.ComponentModel.IContainer components = null;
 
-        // ==================== КОНТРОЛЫ ====================
+        //  КОНТРОЛЫ 
         private BufferedPanel gamePanel;
         private System.Windows.Forms.Label lblScore;
         private System.Windows.Forms.Label lblLevel;
@@ -24,7 +24,7 @@ namespace snakeK
         private System.Windows.Forms.Button btnRestart;
         private System.Windows.Forms.Button btnPause;
 
-        // ==================== ИГРОВЫЕ ПОЛЯ ====================
+        // ИГРОВЫЕ ПОЛЯ 
         private System.Windows.Forms.Timer gameTimer;
         private System.Windows.Forms.Timer bonusTimer;
 
