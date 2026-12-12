@@ -29,7 +29,7 @@ namespace snakeK
             {
                 InitializeComponent();
 
-                // Включаем двойную буферизацию для устранения мерцания 
+                // Включаем двойную буферизацию для устранения мерцания
                 typeof(Panel).InvokeMember("DoubleBuffered",
                     System.Reflection.BindingFlags.SetProperty | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic,
                     null, gamePanel, new object[] { true });
@@ -266,9 +266,9 @@ namespace snakeK
 
                 if (sndMusic != null) { sndMusic.Volume = currentVolume; sndMusic.Position = TimeSpan.Zero; sndMusic.Play(); }
 
-                lblLevel.Text = idx == 0 ? "Уровень 1: Открытое поле (Телепорт)"
+                lblLevel.Text = idx == 0 ? "Уровень 1: Открытое поле"
                               : idx == 1 ? "Уровень 2: Замкнутая арена"
-                              : "Уровень 3: Лабиринт + порталы";
+                              : "Уровень 3: Лабиринт";
                 UpdateStatus();
                 gamePanel.Invalidate();
             }
@@ -496,7 +496,7 @@ namespace snakeK
 
                     using (var pen = new Pen(Color.White, 1))
                         g.DrawEllipse(pen, p.X * cell + 3 + offset, p.Y * cell + 3 + offset, size, size);
-                }
+                }   
 
                 // 4. Еда
                 foreach (var f in foods)
