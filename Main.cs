@@ -236,7 +236,7 @@ namespace snakeK
             snake.Add(new Point(3, 5)); 
             dir = new Point(1, 0);
             nextDir = dir;
-            score = 0;
+            score = 0; 
             speed = baseSpeed;
             gameOver = false;
             paused = false;
