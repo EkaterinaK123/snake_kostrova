@@ -225,7 +225,7 @@ namespace snakeK
                 for (int y = 0; y < gridH; y++) { walls.Add(new Point(0, y)); walls.Add(new Point(gridW - 1, y)); }
                 for (int x = 3; x < gridW / 2 - 2; x++) walls.Add(new Point(x, 4));
                 for (int x = gridW / 2 + 2; x < gridW - 3; x++) walls.Add(new Point(x, gridH - 5));
-                for (int y = 4; y < gridH - 5; y++) if (y < gridH / 2 - 2 || y > gridH / 2 + 2) walls.Add(new Point(gridW / 2, y));
+                for (int y = 4; y < gridH - 5; y++) if (y < gridH / 2 - 2 || y > gridH / 2 + 2) walls.Add(new Point(gridW / 2, y)); 
                 portals.Add(new Point(2, 2));
                 portals.Add(new Point(gridW - 3, gridH - 3));
             }
