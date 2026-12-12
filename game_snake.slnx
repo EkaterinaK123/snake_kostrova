@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="game_snake.csproj" />
-  <Project Path="snake_game/snake_game.csproj" />
+  <Project Path="game_snake.csproj" Id="544e3d98-fe5c-4945-accc-4b8390c55213" />
+  <Project Path="snake_game/snake_game.csproj" Id="3334abcb-cd2d-4958-9103-703d39e97bb4" />
 </Solution>
