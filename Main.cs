@@ -53,7 +53,7 @@ namespace snakeK
                 ///<summary> Ищем папку Sound (как у вас на скриншоте) </summary>
                 string path = AppDomain.CurrentDomain.BaseDirectory + "Sound\\";  
 
-                if (File.Exists(path + "eat.wav")) sndEat = new SoundPlayer(path + "eat.wav");
+                if (File.Exists(path + "eat.wav")) sndEat = new SoundPlayer(path + "eat.wav"); 
                 if (File.Exists(path + "ding.wav")) sndBonus = new SoundPlayer(path + "ding.wav");
                 if (File.Exists(path + "portal.wav")) sndPortal = new SoundPlayer(path + "portal.wav");
                 if (File.Exists(path + "crash.wav")) sndCrash = new SoundPlayer(path + "crash.wav");
