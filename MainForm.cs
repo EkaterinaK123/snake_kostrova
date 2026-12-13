@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
-using snake_game; // Ссылка на библиотеку
+using snake_game; 
 
 namespace game_snake
 {
@@ -11,52 +11,72 @@ namespace game_snake
     /// </summary>
     public partial class MainForm : Form
     {
+        /// <summary>Экземпляр игрового движка, содержащий логику змейки, поля и еды.</summary>
         private readonly GameEngine _engine = new GameEngine();
+
+        /// <summary>Экземпляр рендерера для отрисовки графики на панели.</summary>
         private readonly GameRenderer _renderer = new GameRenderer();
+
+        /// <summary>Менеджер звуков и фоновой музыки.</summary>
         private readonly SoundManager _sound = new SoundManager();
+
+        /// <summary>Обработчик ввода с клавиатуры.</summary>
         private readonly InputHandler _input = new InputHandler();
+
+        /// <summary>Таблица для хранения и отображения рекордов.</summary>
         private readonly HighScoreTable _highScores = new HighScoreTable();
+
+        /// <summary>Загрузчик уровней (лабиринтов, стен и порталов).</summary>
         private readonly LevelLoader _levelLoader = new LevelLoader();
 
+        /// <summary>Флаг, указывающий, находится ли игра на паузе.</summary>
         private bool _paused;
+
+        /// <summary>Флаг, указывающий, запущен ли игровой процесс (скрыто ли меню).</summary>
         private bool _gameStarted;
 
         /// <summary>
-        /// Конструктор формы.
+        /// Конструктор формы. Инициализирует компоненты, подписывается на события движка,
+        /// настраивает таймеры, загружает звуки и стартовый уровень.
         /// </summary>
         public MainForm()
         {
             InitializeComponent();
 
-            // Подписка на события движка
             _engine.AteNormal += () => _sound.PlayEat();
             _engine.AteBonus += () => _sound.PlayBonus();
             _engine.EnteredPortal += () => _sound.PlayPortal();
             _engine.GameEnded += OnGameEnded;
 
-            // Настройка таймеров
             gameTimer.Tick += GameTimer_Tick;
-            bonusTimer.Interval = 3000;
+            bonusTimer.Interval = 3000; 
             bonusTimer.Tick += BonusTimer_Tick;
 
-            // Загрузка звуков и стартового уровня
             _sound.Load();
             LoadLevel(0);
             ShowMenu(true);
         }
 
+        /// <summary>
+        /// Обработчик загрузки формы. Выполняет первоначальную раскладку элементов.
+        /// </summary>
         private void MainForm_Load(object sender, EventArgs e) => LayoutGame();
+
+        /// <summary>
+        /// Обработчик изменения размера окна. Пересчитывает раскладку.
+        /// </summary>
         private void MainForm_Resize(object sender, EventArgs e) => LayoutGame();
 
         /// <summary>
-        /// Пересчитывает раскладку элементов при изменении размера окна.
+        /// Пересчитывает раскладку элементов (панелей, меню и игрового поля)
+        /// в зависимости от текущих размеров окна.
         /// </summary>
         private void LayoutGame()
         {
             if (WindowState == FormWindowState.Minimized) return;
 
-            int topH = 70;
-            int sideW = 320;
+            int topH = 70;    
+            int sideW = 320; 
             int w = ClientSize.Width;
             int h = ClientSize.Height;
 
@@ -78,7 +98,7 @@ namespace game_snake
             {
                 int cellW = availW / _engine.Field.Width;
                 int cellH = availH / _engine.Field.Height;
-                _renderer.Cell = Math.Max(4, Math.Min(cellW, cellH));
+                _renderer.Cell = Math.Max(4, Math.Min(cellW, cellH)); 
 
                 int boardW = _renderer.Cell * _engine.Field.Width;
                 int boardH = _renderer.Cell * _engine.Field.Height;
@@ -91,6 +111,7 @@ namespace game_snake
         /// <summary>
         /// Показывает или скрывает стартовое меню.
         /// </summary>
+        /// <param name="show">true — показать меню и остановить игру, false — скрыть меню.</param>
         private void ShowMenu(bool show)
         {
             menuOverlay.Visible = show;
@@ -106,7 +127,7 @@ namespace game_snake
         }
 
         /// <summary>
-        /// Запускает игровой цикл и фоновую музыку.
+        /// Запускает игровой цикл (таймеры) и фоновую музыку.
         /// </summary>
         private void StartGameLoop()
         {
@@ -119,45 +140,79 @@ namespace game_snake
             _sound.PlayMusic();
         }
 
+        /// <summary>
+        /// Обработчик кнопки «Начать игру» в главном меню.
+        /// Запускает тот уровень, который выбран в выпадающем списке.
+        /// </summary>
         private void BtnStart_Click(object sender, EventArgs e)
         {
-            LoadLevel(0);
+            int level = cmbLevel.SelectedIndex >= 0 ? cmbLevel.SelectedIndex : 0;
+            LoadLevel(level);
             StartGameLoop();
         }
 
+        /// <summary>
+        /// Обработчик кнопки «Старт» на боковой панели.
+        /// </summary>
         private void BtnStartSide_Click(object sender, EventArgs e)
         {
-            LoadLevel(cmbLevel.SelectedIndex);
+            int level = cmbLevel.SelectedIndex >= 0 ? cmbLevel.SelectedIndex : 0;
+            LoadLevel(level);
             StartGameLoop();
         }
 
+        /// <summary>
+        /// Обработчик кнопки «Заново». Перезапускает текущий выбранный уровень.
+        /// </summary>
         private void BtnRestart_Click(object sender, EventArgs e)
         {
-            LoadLevel(cmbLevel.SelectedIndex);
+            int level = cmbLevel.SelectedIndex >= 0 ? cmbLevel.SelectedIndex : 0;
+            LoadLevel(level);
             StartGameLoop();
         }
 
+        /// <summary>
+        /// Обработчик кнопки «Пауза».
+        /// </summary>
         private void BtnPause_Click(object sender, EventArgs e) => TogglePause();
+
+        /// <summary>
+        /// Обработчик кнопки «Выход». Закрывает приложение.
+        /// </summary>
         private void BtnExit_Click(object sender, EventArgs e) => Close();
+
+        /// <summary>
+        /// Обработчик закрытия формы. Останавливает музыку перед выходом.
+        /// </summary>
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e) => _sound.StopMusic();
 
+        /// <summary>
+        /// Обработчик смены сложности в выпадающем списке.
+        /// </summary>
         private void CmbDifficulty_Changed(object sender, EventArgs e)
         {
-            LoadLevel(cmbLevel.SelectedIndex);
+            int level = cmbLevel.SelectedIndex >= 0 ? cmbLevel.SelectedIndex : 0;
+            LoadLevel(level);
             if (_gameStarted) ShowMenu(true);
             LayoutGame();
         }
 
+        /// <summary>
+        /// Обработчик смены уровня в выпадающем списке.
+        /// </summary>
         private void CmbLevel_Changed(object sender, EventArgs e)
         {
-            LoadLevel(cmbLevel.SelectedIndex);
+            int level = cmbLevel.SelectedIndex >= 0 ? cmbLevel.SelectedIndex : 0;
+            LoadLevel(level);
             if (_gameStarted) ShowMenu(true);
             LayoutGame();
         }
 
         /// <summary>
         /// Загружает указанный уровень с текущей сложностью.
+        /// Обновляет интерфейс и синхронизирует выпадающий список.
         /// </summary>
+        /// <param name="levelIndex">Индекс уровня (0, 1 или 2).</param>
         private void LoadLevel(int levelIndex)
         {
             gameTimer.Stop();
@@ -166,24 +221,32 @@ namespace game_snake
             btnPause.Text = "⏸ ПАУЗА (P)";
             btnPause.BackColor = Color.FromArgb(70, 90, 150);
 
-            _engine.LoadLevel(levelIndex, cmbDifficulty.SelectedIndex);
+            int difficulty = cmbDifficulty.SelectedIndex >= 0 ? cmbDifficulty.SelectedIndex : 1;
+
+            _engine.LoadLevel(levelIndex, difficulty);
 
             lblLevel.Text = _levelLoader.GetName(levelIndex);
+
+            if (cmbLevel.SelectedIndex != levelIndex)
+            {
+                cmbLevel.SelectedIndex = levelIndex;
+            }
+
             UpdateStatus();
             LayoutGame();
             gamePanel.Invalidate();
         }
 
         /// <summary>
-        /// Тик основного игрового таймера.
+        /// Тик основного игрового таймера. Выполняет шаг игры и перерисовывает поле.
         /// </summary>
         private void GameTimer_Tick(object sender, EventArgs e)
         {
             if (_paused || _engine.IsGameOver || !_gameStarted) return;
 
-            _renderer.Pulse();
-            _engine.Tick();
-            gameTimer.Interval = _engine.Speed;
+            _renderer.Pulse(); 
+            _engine.Tick();    
+            gameTimer.Interval = _engine.Speed; 
 
             UpdateStatus();
             gamePanel.Invalidate();
@@ -200,7 +263,7 @@ namespace game_snake
         }
 
         /// <summary>
-        /// Обработчик окончания игры.
+        /// Обработчик окончания игры. Останавливает таймеры, музыку и сохраняет рекорд.
         /// </summary>
         private void OnGameEnded()
         {
@@ -214,7 +277,7 @@ namespace game_snake
         }
 
         /// <summary>
-        /// Включает или выключает паузу.
+        /// Включает или выключает паузу. При паузе музыка останавливается.
         /// </summary>
         private void TogglePause()
         {
@@ -230,7 +293,7 @@ namespace game_snake
         }
 
         /// <summary>
-        /// Обработчик нажатий клавиш.
+        /// Обработчик нажатий клавиш. Управляет движением, паузой, рестартом и выходом.
         /// </summary>
         private void MainForm_KeyDown(object sender, KeyEventArgs e)
         {
@@ -241,6 +304,7 @@ namespace game_snake
 
             if (_paused || _engine.IsGameOver || !_gameStarted) return;
 
+            // Изменение направления движения змейки
             if (_input.TryGetDirection(e.KeyCode, _engine.Snake.Direction, out Point next))
                 _engine.Snake.Direction = next;
         }
@@ -260,7 +324,7 @@ namespace game_snake
         }
 
         /// <summary>
-        /// Обновляет текстовые метки на боковой панели.
+        /// Обновляет текстовые метки на боковой панели (очки, рекорд, активные бонусы).
         /// </summary>
         private void UpdateStatus()
         {
@@ -275,7 +339,7 @@ namespace game_snake
         }
 
         /// <summary>
-        /// Обработчик изменения громкости.
+        /// Обработчик изменения громкости. Передает значение в SoundManager.
         /// </summary>
         private void TrackVolume_Scroll(object sender, EventArgs e)
         {
@@ -284,7 +348,7 @@ namespace game_snake
         }
 
         /// <summary>
-        /// Вызов отрисовки игрового поля.
+        /// Вызов отрисовки игрового поля через рендерер.
         /// </summary>
         private void GamePanel_Paint(object sender, PaintEventArgs e)
         {
@@ -297,6 +361,9 @@ namespace game_snake
     /// </summary>
     public class BufferedPanel : Panel
     {
+        /// <summary>
+        /// Конструктор панели. Включает стили для плавной отрисовки.
+        /// </summary>
         public BufferedPanel()
         {
             this.DoubleBuffered = true;
