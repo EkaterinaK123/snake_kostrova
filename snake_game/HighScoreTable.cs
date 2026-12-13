@@ -29,7 +29,7 @@ namespace snake_game
         /// </summary>
         public IEnumerable<string> GetTop(int n)
         {
-            return _records.OrderByDescending(kv => kv.Key).Take(n).Select(kv => kv.Value);
+            return _records.OrderByDescending(kv => kv.Key).Take(n).Select(kv => kv.Value); 
         }
     }
 }
