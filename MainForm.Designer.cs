@@ -1,102 +1,107 @@
-﻿using game_snake;
-
-namespace snakeK
+﻿namespace game_snake
 {
     partial class MainForm
     {
+        /// <summary>
+        /// Обязательная переменная конструктора.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
+        /// <summary>Панель для отрисовки игрового поля с двойной буферизацией.</summary>
         private BufferedPanel gamePanel;
+
+        /// <summary>Метка текущего счёта.</summary>
         private System.Windows.Forms.Label lblScore;
+
+        /// <summary>Метка названия текущего уровня.</summary>
         private System.Windows.Forms.Label lblLevel;
+
+        /// <summary>Метка активных бонусов.</summary>
         private System.Windows.Forms.Label lblStatus;
+
+        /// <summary>Метка рекорда.</summary>
         private System.Windows.Forms.Label lblHighScore;
 
+        /// <summary>Боковая панель с настройками.</summary>
         private System.Windows.Forms.Panel sidePanel;
+
+        /// <summary>Верхняя панель с заголовком.</summary>
         private System.Windows.Forms.Panel topPanel;
+
+        /// <summary>Оверлей стартового меню.</summary>
         private System.Windows.Forms.Panel menuOverlay;
 
+        /// <summary>Заголовок игры.</summary>
         private System.Windows.Forms.Label lblTitle;
+
+        /// <summary>Подпись к выбору сложности.</summary>
         private System.Windows.Forms.Label lblDiff;
+
+        /// <summary>Выпадающий список сложности.</summary>
         private System.Windows.Forms.ComboBox cmbDifficulty;
+
+        /// <summary>Подпись к выбору уровня.</summary>
         private System.Windows.Forms.Label lblLevelSelect;
+
+        /// <summary>Выпадающий список уровней.</summary>
         private System.Windows.Forms.ComboBox cmbLevel;
+
+        /// <summary>Подпись к регулятору громкости.</summary>
         private System.Windows.Forms.Label lblVolume;
+
+        /// <summary>Регулятор громкости.</summary>
         private System.Windows.Forms.TrackBar trackVolume;
 
-        // --- НОВЫЕ ЭЛЕМЕНТЫ (Правила и Легенда) ---
+        /// <summary>Панель с правилами и легендой.</summary>
         private System.Windows.Forms.Panel infoPanel;
-        private System.Windows.Forms.Label lblControls;
-        private System.Windows.Forms.Label lblLegend;
-        private System.Windows.Forms.PictureBox[] foodIcons;
 
+        /// <summary>Метка с описанием управления.</summary>
+        private System.Windows.Forms.Label lblControls;
+
+        /// <summary>Метка с легендой еды.</summary>
+        private System.Windows.Forms.Label lblLegend;
+
+        /// <summary>Кнопка старта на боковой панели.</summary>
+        private System.Windows.Forms.Button btnStartSide;
+
+        /// <summary>Кнопка рестарта.</summary>
         private System.Windows.Forms.Button btnRestart;
+
+        /// <summary>Кнопка паузы.</summary>
         private System.Windows.Forms.Button btnPause;
+
+        /// <summary>Кнопка старта в меню.</summary>
         private System.Windows.Forms.Button btnStart;
+
+        /// <summary>Кнопка выхода.</summary>
         private System.Windows.Forms.Button btnExit;
 
+        /// <summary>Таймер игрового цикла.</summary>
         private System.Windows.Forms.Timer gameTimer;
+
+        /// <summary>Таймер появления бонусов.</summary>
         private System.Windows.Forms.Timer bonusTimer;
 
-        private System.Collections.Generic.List<System.Drawing.Point> snake { get; set; } = new System.Collections.Generic.List<System.Drawing.Point>();
-        private System.Collections.Generic.List<Food> foods { get; set; } = new System.Collections.Generic.List<Food>();
-        private System.Collections.Generic.List<System.Drawing.Point> walls { get; set; } = new System.Collections.Generic.List<System.Drawing.Point>();
-        private System.Collections.Generic.List<System.Drawing.Point> portals { get; set; } = new System.Collections.Generic.List<System.Drawing.Point>();
-
-        private System.Drawing.Point dir;
-        private System.Drawing.Point nextDir;
-        private int gridW;
-        private int gridH;
-        private int cell;
-        private int baseSpeed;
-        private int speed;
-        private double speedFactor;
-        private bool wrap;
-        private int score;
-        private int highScore;
-        private int levelIndex;
-        private bool gameOver;
-        private bool paused;
-        private bool gameStarted;
-        private System.Random rnd;
-        private System.DateTime boostUntil;
-        private System.DateTime freezeUntil;
-        private System.DateTime ghostUntil;
-
+        /// <summary>
+        /// Освобождает используемые ресурсы.
+        /// </summary>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null)) components.Dispose();
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
             base.Dispose(disposing);
         }
 
+        /// <summary>
+        /// Инициализирует компоненты формы.
+        /// </summary>
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
 
-            this.dir = new System.Drawing.Point(1, 0);
-            this.nextDir = new System.Drawing.Point(1, 0);
-            this.gridW = 25;
-            this.gridH = 20;
-            this.cell = 25;
-            this.baseSpeed = 180;
-            this.speed = 180;
-            this.speedFactor = 0.97;
-            this.wrap = false;
-            this.score = 0;
-            this.highScore = 0;
-            this.levelIndex = 0;
-            this.gameOver = false;
-            this.paused = false;
-            this.gameStarted = false;
-            this.rnd = new System.Random();
-            this.boostUntil = System.DateTime.MinValue;
-            this.freezeUntil = System.DateTime.MinValue;
-            this.ghostUntil = System.DateTime.MinValue;
-
-            this.sidePanel = new System.Windows.Forms.Panel();
-            this.topPanel = new System.Windows.Forms.Panel();
-            this.menuOverlay = new System.Windows.Forms.Panel();
-            this.gamePanel = new BufferedPanel();
+            this.gamePanel = new BufferedPanel(); // <-- Используем наш класс для устранения мерцания
             this.lblScore = new System.Windows.Forms.Label();
             this.lblHighScore = new System.Windows.Forms.Label();
             this.lblLevel = new System.Windows.Forms.Label();
@@ -107,17 +112,20 @@ namespace snakeK
             this.cmbLevel = new System.Windows.Forms.ComboBox();
             this.lblVolume = new System.Windows.Forms.Label();
             this.trackVolume = new System.Windows.Forms.TrackBar();
-
             this.infoPanel = new System.Windows.Forms.Panel();
             this.lblControls = new System.Windows.Forms.Label();
             this.lblLegend = new System.Windows.Forms.Label();
-            this.foodIcons = new System.Windows.Forms.PictureBox[5];
-
+            this.btnStartSide = new System.Windows.Forms.Button();
             this.btnRestart = new System.Windows.Forms.Button();
             this.btnPause = new System.Windows.Forms.Button();
             this.btnExit = new System.Windows.Forms.Button();
             this.btnStart = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
+            this.sidePanel = new System.Windows.Forms.Panel();
+            this.topPanel = new System.Windows.Forms.Panel();
+            this.menuOverlay = new System.Windows.Forms.Panel();
+            this.gameTimer = new System.Windows.Forms.Timer(this.components);
+            this.bonusTimer = new System.Windows.Forms.Timer(this.components);
 
             // ==================== gamePanel ====================
             this.gamePanel.Location = new System.Drawing.Point(0, 70);
@@ -252,26 +260,38 @@ namespace snakeK
 
             // ==================== INFO PANEL (ПРАВИЛА И ЛЕГЕНДА) ====================
             this.infoPanel.Location = new System.Drawing.Point(20, 330);
-            this.infoPanel.Size = new System.Drawing.Size(280, 200);
+            this.infoPanel.Size = new System.Drawing.Size(280, 155);
             this.infoPanel.BackColor = System.Drawing.Color.FromArgb(30, 35, 48);
             this.sidePanel.Controls.Add(this.infoPanel);
 
             this.lblControls.Location = new System.Drawing.Point(10, 10);
-            this.lblControls.Size = new System.Drawing.Size(260, 90);
+            this.lblControls.Size = new System.Drawing.Size(260, 65);
             this.lblControls.ForeColor = System.Drawing.Color.LightGray;
             this.lblControls.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblControls.Text = "УПРАВЛЕНИЕ:\nСтрелки — движение\nR — заново\nP — пауза\nESC — в меню";
             this.infoPanel.Controls.Add(this.lblControls);
 
-            this.lblLegend.Location = new System.Drawing.Point(10, 100);
-            this.lblLegend.Size = new System.Drawing.Size(260, 90);
+            this.lblLegend.Location = new System.Drawing.Point(10, 78);
+            this.lblLegend.Size = new System.Drawing.Size(260, 70);
             this.lblLegend.ForeColor = System.Drawing.Color.LightGray;
             this.lblLegend.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblLegend.Text = "ЛЕГЕНДА ЕДЫ:\n🔴 Красная — Обычная (+10)\n🟡 Золотая — Ускорение (+20)\n⚪ Серебряная — Срезает хвост\n🔵 Голубая — Заморозка\n🟣 Фиолетовая — Призрак";
+            this.lblLegend.Text = "ЛЕГЕНДА ЕДЫ:\n🔴 Обычная (+10)\n🟡 Золотая — Ускорение (+20)\n⚪ Серебряная — Срезает хвост\n🔵 Голубая — Заморозка\n🟣 Фиолетовая — Призрак";
             this.infoPanel.Controls.Add(this.lblLegend);
 
             // ==================== КНОПКИ ====================
-            this.btnRestart.Location = new System.Drawing.Point(20, 545);
+            this.btnStartSide.Location = new System.Drawing.Point(20, 495);
+            this.btnStartSide.Size = new System.Drawing.Size(280, 45);
+            this.btnStartSide.Text = "▶ СТАРТ";
+            this.btnStartSide.ForeColor = System.Drawing.Color.White;
+            this.btnStartSide.BackColor = System.Drawing.Color.FromArgb(0, 150, 90);
+            this.btnStartSide.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStartSide.FlatAppearance.BorderSize = 0;
+            this.btnStartSide.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnStartSide.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnStartSide.Click += new System.EventHandler(this.BtnStartSide_Click);
+            this.sidePanel.Controls.Add(this.btnStartSide);
+
+            this.btnRestart.Location = new System.Drawing.Point(20, 550);
             this.btnRestart.Size = new System.Drawing.Size(280, 45);
             this.btnRestart.Text = "🔄 ЗАНОВО (R)";
             this.btnRestart.ForeColor = System.Drawing.Color.White;
@@ -283,7 +303,7 @@ namespace snakeK
             this.btnRestart.Click += new System.EventHandler(this.BtnRestart_Click);
             this.sidePanel.Controls.Add(this.btnRestart);
 
-            this.btnPause.Location = new System.Drawing.Point(20, 600);
+            this.btnPause.Location = new System.Drawing.Point(20, 605);
             this.btnPause.Size = new System.Drawing.Size(280, 45);
             this.btnPause.Text = "⏸ ПАУЗА (P)";
             this.btnPause.ForeColor = System.Drawing.Color.White;
@@ -295,7 +315,7 @@ namespace snakeK
             this.btnPause.Click += new System.EventHandler(this.BtnPause_Click);
             this.sidePanel.Controls.Add(this.btnPause);
 
-            this.btnExit.Location = new System.Drawing.Point(20, 655);
+            this.btnExit.Location = new System.Drawing.Point(20, 660);
             this.btnExit.Size = new System.Drawing.Size(280, 45);
             this.btnExit.Text = "🚪 ВЫХОД";
             this.btnExit.ForeColor = System.Drawing.Color.White;
@@ -308,9 +328,6 @@ namespace snakeK
             this.sidePanel.Controls.Add(this.btnExit);
 
             // ==================== MainForm ====================
-            this.gameTimer = new System.Windows.Forms.Timer(this.components);
-            this.bonusTimer = new System.Windows.Forms.Timer(this.components);
-
             this.ClientSize = new System.Drawing.Size(1400, 850);
             this.BackColor = System.Drawing.Color.FromArgb(15, 18, 25);
             this.KeyPreview = true;
@@ -331,5 +348,3 @@ namespace snakeK
         }
     }
 }
-
-

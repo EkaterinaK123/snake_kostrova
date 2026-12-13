@@ -1,14 +1,18 @@
-﻿using snakeK;
-using System;
+﻿using System;
 using System.Windows.Forms;
 
-namespace snakeK
+namespace game_snake
 {
-    /// <summary>Точка входа приложения.</summary>
-    static class Program
+    /// <summary>
+    /// Точка входа приложения.
+    /// </summary>
+    internal static class Program
     {
+        /// <summary>
+        /// Главный метод. Запускает главную форму игры.
+        /// </summary>
         [STAThread]
-        static void Main()
+        private static void Main()
         {
             try
             {
@@ -18,7 +22,8 @@ namespace snakeK
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка запуска: " + ex.Message);
+                MessageBox.Show("Ошибка запуска: " + ex.Message, "Ошибка",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }
